@@ -324,9 +324,12 @@ start_containers() {
     POSTGRES_USERNAME_BASE64=$(echo -n "${POSTGRES_USERNAME}" | base64)
     POSTGRES_PASSWORD_BASE64=$(echo -n "${POSTGRES_PASSWORD}" | base64)
 
-    # Replace placeholders in secret-postgres.yaml with base64 encoded values
-    sed -i "s|\${POSTGRES_USERNAME_BASE64}|${POSTGRES_USERNAME_BASE64}|g" secret-postgres.yaml
-    sed -i "s|\${POSTGRES_PASSWORD_BASE64}|${POSTGRES_PASSWORD_BASE64}|g" secret-postgres.yaml
+    # Render secret-postgres.yaml (a tracked template) into an untracked,
+    # owner-only file. Never substitute into the template in place: that is
+    # how real values ended up committed.
+    (umask 077 && sed -e "s|\${POSTGRES_USERNAME_BASE64}|${POSTGRES_USERNAME_BASE64}|g" \
+        -e "s|\${POSTGRES_PASSWORD_BASE64}|${POSTGRES_PASSWORD_BASE64}|g" \
+        secret-postgres.yaml > secret-postgres.rendered.yaml)
 
     sleep 20
 
@@ -346,8 +349,8 @@ start_containers() {
 
     sleep 20
 
-    if ! retry_command 5 microk8s kubectl apply -f secret-postgres.yaml --validate=false; then
-        echo "Failed to apply secret-postgres.yaml"
+    if ! retry_command 5 microk8s kubectl apply -f secret-postgres.rendered.yaml --validate=false; then
+        echo "Failed to apply secret-postgres.rendered.yaml"
         exit 1
     fi
 
@@ -440,7 +443,8 @@ stop_containers() {
 
     sleep 5
 
-    retry_command 5 microk8s kubectl delete -f secret-postgres.yaml || echo "Failed to delete secret-postgres.yaml"
+    retry_command 5 microk8s kubectl delete secret secret-postgres || echo "Failed to delete secret secret-postgres"
+    rm -f secret-postgres.rendered.yaml
 
     sleep 5
 
