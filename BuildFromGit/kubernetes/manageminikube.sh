@@ -280,15 +280,18 @@ start_containers() {
     POSTGRES_USERNAME_BASE64=$(echo -n "${POSTGRES_USERNAME}" | base64)
     POSTGRES_PASSWORD_BASE64=$(echo -n "${POSTGRES_PASSWORD}" | base64)
 
-    # Replace placeholders in secret-postgres.yaml with base64 encoded values
-    sed -i "s|\${POSTGRES_USERNAME_BASE64}|${POSTGRES_USERNAME_BASE64}|g" secret-postgres.yaml
-    sed -i "s|\${POSTGRES_PASSWORD_BASE64}|${POSTGRES_PASSWORD_BASE64}|g" secret-postgres.yaml
+    # Render secret-postgres.yaml (a tracked template) into an untracked,
+    # owner-only file. Never substitute into the template in place: that is
+    # how real values ended up committed.
+    (umask 077 && sed -e "s|\${POSTGRES_USERNAME_BASE64}|${POSTGRES_USERNAME_BASE64}|g" \
+        -e "s|\${POSTGRES_PASSWORD_BASE64}|${POSTGRES_PASSWORD_BASE64}|g" \
+        secret-postgres.yaml > secret-postgres.rendered.yaml)
 
     sleep 20
 
     echo "Applying Kubernetes configurations..."
 
-    files=("deployment-vault.yaml" "service-vault.yaml" "secret-postgres.yaml" "config-postgres.yaml" "deployment-postgres.yaml" "service-postgres.yaml" "deployment-aarnn.yaml" "service-aarnn.yaml" "deployment-visualiser.yaml" "service-visualiser.yaml")
+    files=("deployment-vault.yaml" "service-vault.yaml" "secret-postgres.rendered.yaml" "config-postgres.yaml" "deployment-postgres.yaml" "service-postgres.yaml" "deployment-aarnn.yaml" "service-aarnn.yaml" "deployment-visualiser.yaml" "service-visualiser.yaml")
 
     for file in "${files[@]}"; do
         if ! retry_command 5 kubectl apply -f "$file"; then
@@ -310,7 +313,7 @@ start_containers() {
 stop_containers() {
     echo "Deleting Kubernetes deployments and services..."
 
-    files=("service-visualiser.yaml" "deployment-visualiser.yaml" "service-aarnn.yaml" "deployment-aarnn.yaml" "service-postgres.yaml" "deployment-postgres.yaml" "config-postgres.yaml" "secret-postgres.yaml" "service-vault.yaml" "deployment-vault.yaml")
+    files=("service-visualiser.yaml" "deployment-visualiser.yaml" "service-aarnn.yaml" "deployment-aarnn.yaml" "service-postgres.yaml" "deployment-postgres.yaml" "config-postgres.yaml" "service-vault.yaml" "deployment-vault.yaml")
 
     for file in "${files[@]}"; do
         if ! retry_command 5 kubectl delete -f "$file"; then
@@ -318,6 +321,12 @@ stop_containers() {
         fi
         sleep 5
     done
+
+    # The Secret is deleted by name: the tracked template holds placeholders.
+    if ! retry_command 5 kubectl delete secret secret-postgres; then
+        echo "Failed to delete secret secret-postgres"
+    fi
+    rm -f secret-postgres.rendered.yaml
 
     # Restore UFW rules to their original state
     restore_ufw_rules

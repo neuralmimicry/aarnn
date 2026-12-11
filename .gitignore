@@ -18,3 +18,9 @@ cmake-build-debug/
 cmake-build-release/
 node_modules/
 build/*
+
+# Runtime logs and build output (secret scan G11, estate MCP ExecPlan M0)
+*.log
+/target/
+# Rendered Kubernetes Secrets hold real values; only the template is tracked
+*.rendered.yaml
