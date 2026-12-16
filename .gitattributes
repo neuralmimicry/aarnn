@@ -1,0 +1,8 @@
+# Keep scripts and container builds in Linux format (LF) on every checkout,
+# so they still run when the repository is checked out on Windows.
+*.sh             text eol=lf
+*.bash           text eol=lf
+Dockerfile*      text eol=lf
+Containerfile*   text eol=lf
+*.Dockerfile     text eol=lf
+*.Containerfile  text eol=lf
