@@ -12,7 +12,7 @@ const WebSocket = require('ws');
 
 // Constants
 const MAX_RGB = 255;
-const WS_PORT = 9002;
+const WS_PORT = process.env.WS_PORT || 9002;
 const FRAME_INTERVAL_MS = 5000;
 
 /**
@@ -345,6 +345,9 @@ class Visualiser {
             this.wss.on('connection', ws => {
                 this.logger.log('WS client connected');
                 ws.on('close', () => this.logger.log('WS client disconnected'));
+                // ws reports a client that breaks the protocol or a limit as an error.
+                // Without a listener that error would stop the whole server.
+                ws.on('error', err => this.logger.log(`WS client error: ${err.message}`));
             });
             this.logger.log(`WebSocket listening on port ${WS_PORT}`);
             console.log(`WebSocket listening on ws://localhost:${WS_PORT}`);

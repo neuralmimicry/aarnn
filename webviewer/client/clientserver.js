@@ -30,7 +30,7 @@ app.get('/', (req, res) => {
 });
 
 // 4) Start listening (8180, or whatever you prefer)
-const PORT = 8180;
+const PORT = process.env.PORT || 8180;
 app.listen(PORT, () => {
     console.log(`Listening on http://localhost:${PORT}`);
 });
