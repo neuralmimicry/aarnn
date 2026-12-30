@@ -1,0 +1,7 @@
+# Read by scripts/qa/check_internal_hosts.py: path globs to skip, one per line, and
+# "net: NETWORK" lines for private networks that are examples, not a real site.
+#
+# The GPL text uses an ordinary word that is on the denylist.
+LICENSE
+# The service account's home directory inside the Vault image.
+BuildFromGit/podman/Containerfile.vault*

@@ -158,7 +158,7 @@ if ! wait_for_container "Vault" "${VAULT_CHECK_COMMAND}"; then
 fi
 
 # Retrieve VAULT_TOKEN and set VAULT_ADDR to localhost
-VAULT_TOKEN=$(podman exec "${VAULT_CONTAINER_NAME}" cat /home/vault/.vault-token)
+VAULT_TOKEN=$(podman exec "${VAULT_CONTAINER_NAME}" cat /home/vault/.vault-token) # check-internal-hosts: allow
 
 if [ -z "$VAULT_TOKEN" ]; then
     echo "Failed to retrieve Vault token."
