@@ -369,10 +369,11 @@ class Visualiser {
         host: dbCfg.host,
         port: parseInt(dbCfg.port, 10),
         user: dbCfg.user,
-        password: dbCfg.password,
+        // PGPASSWORD wins, so a real password need not be written to the file.
+        password: process.env.PGPASSWORD || dbCfg.password,
         database: dbCfg.dbname
     };
-    console.log('Connecting with options:', connOpts);
+    console.log(`Connecting to database ${connOpts.database} at ${connOpts.host}:${connOpts.port}`);
 
     const pgClient = new Client(connOpts);
     const wss = new WebSocket.Server({ port: WS_PORT });

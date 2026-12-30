@@ -1,0 +1,8 @@
+# Private site list for scripts/qa/check_internal_hosts.py. Copy to .internal-hosts
+# (untracked), or to ~/.config/check-internal-hosts/site to use one list for every
+# checkout. Private IPv4 addresses and home paths are built in. One entry per line:
+# "addr:" and a public address or network of the site, or an extended regular expression
+# (case is ignored). Examples:
+addr: 203.0.113.7
+addr: 2001:db8:40::/48
+\bbuildhost[0-9]+\b

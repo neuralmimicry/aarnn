@@ -110,7 +110,7 @@ while IFS= read -r line; do
     if [ -n "$line" ]; then
         # Export the variable
         export "$line"
-        echo "$line"
+        echo "Exported ${line%%=*}"
     fi
 done <<< "${POSTGRES_VARS}"
 
@@ -158,7 +158,7 @@ if ! wait_for_container "Vault" "${VAULT_CHECK_COMMAND}"; then
 fi
 
 # Retrieve VAULT_TOKEN and set VAULT_ADDR to localhost
-VAULT_TOKEN=$(podman exec "${VAULT_CONTAINER_NAME}" cat /home/vault/.vault-token)
+VAULT_TOKEN=$(podman exec "${VAULT_CONTAINER_NAME}" cat /home/vault/.vault-token) # check-internal-hosts: allow
 
 if [ -z "$VAULT_TOKEN" ]; then
     echo "Failed to retrieve Vault token."
@@ -168,7 +168,7 @@ fi
 
 export VAULT_TOKEN
 
-echo "VAULT_TOKEN retrieved: ${VAULT_TOKEN}"
+echo "VAULT_TOKEN retrieved."
 
 # Ensure Postgres container is running
 POSTGRES_CONTAINER_NAME="postgres"
@@ -178,8 +178,6 @@ POSTGRES_CONTAINER_NAME="postgres"
 export POSTGRES_HOST="${POSTGRES_HOST:-postgres}"
 export POSTGRES_PORT="${POSTGRES_PORT:-5432}"
 
-echo "POSTGRES_USERNAME: ${POSTGRES_USERNAME}"
-echo "POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}"
 echo "POSTGRES_DB: ${POSTGRES_DB}"
 echo "POSTGRES_HOST: ${POSTGRES_HOST}"
 echo "POSTGRES_PORT: ${POSTGRES_PORT}"

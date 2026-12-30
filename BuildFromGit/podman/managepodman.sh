@@ -66,7 +66,6 @@ start_containers() {
     . ./vault_env.sh
     echo "$VAULT_ADDR"
     echo "$VAULT_API_ADDR"
-    echo "$VAULT_TOKEN"
     export VAULT_API_ADDR
     export VAULT_ADDR
     export VAULT_TOKEN

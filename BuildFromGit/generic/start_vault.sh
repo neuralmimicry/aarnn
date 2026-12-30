@@ -56,7 +56,8 @@ if [ -x /usr/local/bin/init_vault.sh ]; then
   /usr/local/bin/init_vault.sh || echo "init_vault.sh failed (non-fatal)"
 fi
 
-curl -H "X-Vault-Token: $VAULT_TOKEN" \
+# Reports only the status: the response body holds the database password.
+curl -s -o /dev/null -w 'Vault read test: HTTP %{http_code}\n' -H "X-Vault-Token: $VAULT_TOKEN" \
   http://localhost:8200/v1/secret/data/postgres
 
 # Wait on Vault PID

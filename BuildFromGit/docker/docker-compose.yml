@@ -9,7 +9,7 @@ services:
     environment:
       POSTGRES_DB: neurons
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: change_this_password
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env. It has no default.}"
     networks:
       - neuro_network
 

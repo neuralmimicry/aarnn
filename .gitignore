@@ -24,3 +24,6 @@ build/*
 /target/
 # Rendered Kubernetes Secrets hold real values; only the template is tracked
 *.rendered.yaml
+
+# Private site list of scripts/qa/check_internal_hosts.py
+/.internal-hosts

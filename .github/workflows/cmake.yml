@@ -32,6 +32,12 @@ jobs:
           done < <(git ls-files | grep -iE '(^|/)(containerfile|dockerfile)[^/]*$|\.(containerfile|dockerfile)(\.j2)?$' | grep -viE '\.(md|py|sh|txt|ya?ml|json)$')
           exit "$status"
 
+      - name: Check for internal hosts, private addresses and home paths
+        shell: bash
+        run: |
+          python3 scripts/qa/check_internal_hosts.py --self-test
+          python3 scripts/qa/check_internal_hosts.py --tree
+
       - name: Set up CMake 3.31.6
         uses: lukka/get-cmake@latest
         with:

@@ -33,7 +33,6 @@ echo "▶ Starting Node visualiser server…"
 # 4) (Optional) Dump Vault info for debug
 echo "VAULT_ADDR: $VAULT_ADDR"
 echo "VAULT_API_ADDR: $VAULT_API_ADDR"
-echo "VAULT_TOKEN: $VAULT_TOKEN"
 
 # 5) Finally boot the C++ Visualiser (will block until it exits)
 echo "▶ Launching C++ Visualiser…"

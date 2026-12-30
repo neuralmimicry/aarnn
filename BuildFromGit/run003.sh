@@ -254,7 +254,7 @@ for (( j=0; j<$NUM_IMAGES; j++ )); do
            exit 1
         fi
 
-        echo "Vault token retrieved: $VAULT_TOKEN"
+        echo "Vault token retrieved."
 
         # Extract VAULT_ADDR from the vault container
         export VAULT_ADDR=$(podman exec "$CONTAINER_NAME" printenv VAULT_ADDR)

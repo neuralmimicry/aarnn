@@ -33,9 +33,6 @@ COPY --from=compiler /app/source/BuildFromGit/generic/start_vault.sh /usr/local/
 COPY --from=compiler /app/source/BuildFromGit/generic/vault.hcl /etc/vault.d/vault.hcl
 COPY --from=compiler /app/source/.env /
 
-# Debugging
-RUN cat /.env
-
 # Set permissions on the scripts
 RUN chmod +x /usr/local/bin/init_vault.sh /usr/local/bin/start_vault.sh
 RUN chown vault:vault /usr/local/bin/init_vault.sh /usr/local/bin/start_vault.sh /.env
