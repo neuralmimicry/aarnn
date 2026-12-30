@@ -22,7 +22,6 @@ check_variables() {
 check_variables
 echo "VAULT_ADDR: $VAULT_ADDR"
 echo "VAULT_API_ADDR: $VAULT_API_ADDR"
-echo "VAULT_TOKEN: $VAULT_TOKEN"
 echo "SENSORY_SERVER_PORT: $SENSORY_SERVER_PORT"
 # Set the PulseAudio sink and source
 echo "Configuring PulseAudio..."

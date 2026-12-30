@@ -28,9 +28,6 @@ RUN echo "VAULT_API_ADDR=$VAULT_API_ADDR" >> /app/.env
 # Use the VAULT_TOKEN in your build
 RUN echo "VAULT_TOKEN=$VAULT_TOKEN" >> /app/.env
 
-# Debugging
-RUN cat /app/.env
-
 # Create a new user 'aarnn' with a home directory and bash shell
 RUN useradd -m -s /bin/bash aarnn
 

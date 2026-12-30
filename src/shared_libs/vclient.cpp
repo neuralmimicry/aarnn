@@ -112,13 +112,10 @@ bool initialiseDatabaseConnection(std::string& connection_string) {
     std::string vault_api_addr = vault_api_addr_env;
     std::string vault_token = vault_token_env;
     std::cout << "Vault API Address: " << vault_api_addr << std::endl;
-    std::cout << "Vault Token: " << vault_token << std::endl;
     std::string secret_path = "secret/data/postgres"; // Adjust this path based on your Vault setup
     std::string username, password, database, database_host, database_port;
 
     if (getPostgresCredentials(vault_api_addr, vault_token, secret_path, username, password, database, database_host, database_port)) {
-        std::cout << "Postgres Username: " << username << std::endl;
-        std::cout << "Postgres Password: " << password << std::endl;
         std::cout << "Postgres Database: " << database << std::endl;
         std::cout << "Postgres Database Host: " << database_host << std::endl;
         std::cout << "Postgres Database Port: " << database_port << std::endl;
@@ -154,6 +151,5 @@ bool initialiseDatabaseConnection(std::string& connection_string) {
 
     // Initialise database connection using the retrieved credentials
     connection_string = "dbname=" + database + " user=" + username + " password=" + password + " host=" + database_host + " port=" + database_port;
-    std::cout << "Database connection string: " << connection_string << std::endl;
     return true;
 }

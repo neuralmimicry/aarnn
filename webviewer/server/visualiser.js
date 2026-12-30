@@ -373,7 +373,7 @@ class Visualiser {
         password: process.env.PGPASSWORD || dbCfg.password,
         database: dbCfg.dbname
     };
-    console.log('Connecting with options:', { ...connOpts, password: '***' });
+    console.log(`Connecting to database ${connOpts.database} at ${connOpts.host}:${connOpts.port}`);
 
     const pgClient = new Client(connOpts);
     const wss = new WebSocket.Server({ port: WS_PORT });
