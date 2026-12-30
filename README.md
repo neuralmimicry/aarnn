@@ -114,9 +114,9 @@ AARNN and Visualiser can work without a DB, but persistence/visualisation typica
   - Ensure Visualiser.conf contains matching connection parameters.
 
 - Containers (Docker or Podman)
-  Example: build and run a Postgres image named postgres-aarnn
-  docker build --build-arg POSTGRES_USER=postgres --build-arg POSTGRES_PASSWORD=change_this_password -t postgres-aarnn -f BuildFromGit/docker/Dockerfile.postgres .
-  docker run --name postgres-aarnn -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=change_this_password -e POSTGRES_DB=neurons -d postgres-aarnn
+  Example: build and run a Postgres image named postgres-aarnn. Set POSTGRES_PASSWORD in the shell first; without it the container stops with an error.
+  docker build --build-arg POSTGRES_USER=postgres -t postgres-aarnn -f BuildFromGit/docker/Dockerfile.postgres .
+  docker run --name postgres-aarnn -p 5432:5432 -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD="$POSTGRES_PASSWORD" -e POSTGRES_DB=neurons -d postgres-aarnn
 
 Caution: containerised databases consume memory. Adjust resources as needed.
 
