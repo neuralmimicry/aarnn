@@ -1,5 +1,5 @@
 //
-// Created by pbisaacs on 24/06/24.
+// Created on 24/06/24.
 //
 
 #ifndef AARNN_GLOBALS_H

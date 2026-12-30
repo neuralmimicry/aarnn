@@ -181,7 +181,7 @@ For microphone/speaker stimulation:
 ## 9. Web viewer (optional)
 The webviewer directory contains a client and server for visualisation via a browser.
 - client: webviewer/client (static assets, package.json)
-- server: webviewer/server (reads Visualiser.conf)
+- server: webviewer/server (reads Visualiser.conf; set `PGPASSWORD` instead of writing the database password to the file)
 
 The Visualiser exposes a WebSocket server on port 9002 which a web client can connect to.
 

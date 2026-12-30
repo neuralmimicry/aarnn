@@ -1,5 +1,5 @@
 //
-// Created by pbisaacs on 23/06/24.
+// Created on 23/06/24.
 //
 
 #ifndef AARNN_TIMER_H
