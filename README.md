@@ -38,7 +38,7 @@ Non‑goals (current):
 - src/hello-world — Small VTK demos (hello_world, vtk_test)
 - include — Public headers for shared components
 - configure — Example configuration files (simulation.conf, Visualiser.conf)
-- BuildFromGit — Container build files (Docker/Podman) and helpers
+- BuildFromGit — Dockerfiles and a PulseAudio helper script
 - webviewer — Optional web UI/server assets
 
 
@@ -175,7 +175,7 @@ For microphone/speaker stimulation:
 - On first run you may be prompted to select an audio source. Examples you might see:
   1: alsa_input.pci-... (microphone input)
   2: alsa_output.pci-... .monitor (loopback/monitor of output)
-- There is a helper script (if present in your environment) to start PulseAudio: ./setup_pulse_audio.sh
+- A helper script starts PulseAudio: BuildFromGit/generic/setup_pulse_audio.sh
 
 
 ## 9. Web viewer (optional)
@@ -187,8 +187,8 @@ The Visualiser exposes a WebSocket server on port 9002 which a web client can co
 
 
 ## 10. Automation scripts and containers
-- run.sh — orchestrates BuildFromGit/runNNN.sh scripts in order.
-- BuildFromGit — Docker/Podman Containerfiles and compose files.
+- docker-compose.yml — the full stack for local development (section 10.1).
+- BuildFromGit/docker — Dockerfiles for single images.
 
 ### 10.1 Run the full stack with Docker Compose (recommended for local dev)
 This repository includes a multi-service `docker-compose.yml` at the project root that brings up:
@@ -200,7 +200,7 @@ This repository includes a multi-service `docker-compose.yml` at the project roo
 
 Prerequisites:
 - Docker Engine and Docker Compose v2
-- A `.env` file at repo root (one is provided). Important:
+- A `.env` file at repo root: copy `.env.example` and set `POSTGRES_PASSWORD`, which has no default. Important:
   - The Postgres image expects `POSTGRES_USER`. The compose file maps your `POSTGRES_USERNAME` to `POSTGRES_USER`.
   - Treat `.env` as sensitive (contains passwords/tokens). Do not commit real secrets.
 

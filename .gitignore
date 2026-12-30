@@ -12,7 +12,6 @@ thirdparty
 .env
 vault_env.sh
 **/vault_env.sh
-BuildFromGit/run004.sh
 *.vault_token
 cmake-build-debug/
 cmake-build-release/
