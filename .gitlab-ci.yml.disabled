@@ -100,8 +100,6 @@ build_job:
         vtk9 \
         wget \
         xorg-dev
-    # Configure build environment
-    - ./run.sh
     # Configure CMake with OpenMP
     - cmake -B build -DCMAKE_BUILD_TYPE=$BUILD_TYPE -DOpenMP_CXX_FLAGS="-fopenmp" -DOpenMP_CXX_LIB_NAMES="gomp"
     # Build

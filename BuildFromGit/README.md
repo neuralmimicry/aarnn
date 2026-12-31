@@ -1,28 +1,11 @@
-# AARNN build from GIT
+# Container builds
 
+- `docker/` has one Dockerfile per image. Build from the root of the repository, for example:
+  ```bash
+  docker build -t aarnn -f BuildFromGit/docker/Dockerfile.debian-aarnn .
+  ```
+- `generic/setup_pulse_audio.sh` starts PulseAudio and writes its settings to `./.env`.
 
-The docker git clone docker files using the git clone using https, and not ssh
+For the full stack, use `docker compose` as described in section 10.1 of the main [README](../README.md).
 
-If the account the username is associated to is 2FA enabled, use the Personal Access Token,
-if it isn't then password needs to be supplied
-
-Before the docker can be run the following directories must be to the same directory
-as the docker files and script.
-- configure (this is for *.conf and init.sql)
-
-Also the following files which need to be copied locally
-- .env
-
-```bash
-If 2FA enabled
-./set_args.sh <Git username> <branch to built> <Personal Access Token>
-e.g. ./set_args.sh cps release_1 PAT
-
-
-Else
-./set_args.sh <Git username> <branch to built> <Password>
-e.g. ./set_args.sh cps release_1 PW
-
-```
-
-This will build the images and then start the containers.
+Do not put a password or token on a command line or in a build argument: both can be read later, from the shell history or the image. Give the database password when the container starts, as in section 6 of the main README, or in `.env` for `docker compose`.

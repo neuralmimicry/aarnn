@@ -3,5 +3,3 @@
 #
 # The GPL text uses an ordinary word that is on the denylist.
 LICENSE
-# The service account's home directory inside the Vault image.
-BuildFromGit/podman/Containerfile.vault*
